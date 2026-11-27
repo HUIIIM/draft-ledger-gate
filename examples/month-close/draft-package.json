@@ -1,0 +1,14 @@
+{
+  "pack_id": "MC-2026-11-DEMO",
+  "period": {"start": "2026-11-01", "end": "2026-11-30"},
+  "snapshot_at": "2026-11-30T18:00:00Z",
+  "prepared_by": "agent:bookkeeper-demo",
+  "created_at": "2026-11-30T18:05:00Z",
+  "entries": [
+    {"id": "E1", "date": "2026-11-03", "account": "Accounts Receivable", "debit": 1200.00, "credit": 0, "currency": "USD", "source_ref": "INV-2026-1103", "tax_code": "VAT-STD", "tax_amount": 200.00},
+    {"id": "E2", "date": "2026-11-03", "account": "Revenue", "debit": 0, "credit": 1000.00, "currency": "USD", "source_ref": "INV-2026-1103"},
+    {"id": "E3", "date": "2026-11-03", "account": "VAT Payable", "debit": 0, "credit": 200.00, "currency": "USD", "source_ref": "INV-2026-1103"},
+    {"id": "E4", "date": "2026-11-12", "account": "Office Expenses", "debit": 340.50, "credit": 0, "currency": "USD", "source_ref": "RCPT-2026-1187"},
+    {"id": "E5", "date": "2026-11-12", "account": "Cash", "debit": 0, "credit": 340.50, "currency": "USD", "source_ref": "RCPT-2026-1187"}
+  ]
+}

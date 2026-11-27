@@ -1,0 +1,27 @@
+draft-ledger-gate demo — fictional month-close pack MC-2026-11-DEMO
+==================================================================
+
+$ ledger_gate validate pack --snapshot snapshot
+[valid] pack MC-2026-11-DEMO: K1-K8 machine checks pass (5 entries, 0 flag(s))
+
+ACT 1 — the agent tries to write back without a human sign-off
+$ ledger_gate post pack --snapshot snapshot --ledger ledger.json --log gate-log.jsonl
+[pending] post blocked: pack MC-2026-11-DEMO has no human sign-off; recorded as pending, nothing written to the ledger
+(exit 2)
+
+ACT 2 — a named human signs off, then the write-back goes through
+$ ledger_gate sign pack --by a.reviewer
+[signed] pack MC-2026-11-DEMO by a.reviewer (log hash 049e38f13a21)
+$ ledger_gate post pack --snapshot snapshot --ledger ledger.json --log gate-log.jsonl
+[posted] pack MC-2026-11-DEMO: 5 entries written to the ledger (signed by a.reviewer)
+(exit 0)
+
+ACT 3 — the same pack, rejected in a fresh log: the whole pack goes back
+$ ledger_gate reject pack --by a.reviewer --reason 'receipt RCPT-2026-1187 does not match the expense amount'
+[rejected] pack MC-2026-11-DEMO by a.reviewer: receipt RCPT-2026-1187 does not match the expense amount (whole pack returned to drafter; nothing posted)
+$ ledger_gate post pack (still blocked after rejection)
+[pending] post blocked: pack MC-2026-11-DEMO has no human sign-off; recorded as pending, nothing written to the ledger
+(exit 2)
+
+$ ledger_gate verify-log gate-log.jsonl
+[ok] /tmp/tmp.X5zdJNk8Yh/gate-log.jsonl: hash chain intact

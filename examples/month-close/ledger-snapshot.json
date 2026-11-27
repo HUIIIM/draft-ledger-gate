@@ -1,0 +1,20 @@
+{
+  "ledger_id": "demo-ledger-fictional",
+  "last_close_at": "2026-10-31T23:59:59Z",
+  "chart_of_accounts": [
+    "Cash",
+    "Accounts Receivable",
+    "Revenue",
+    "VAT Payable",
+    "Office Expenses",
+    "Bank Fees"
+  ],
+  "tax_rates": {
+    "VAT-STD": 0.2
+  },
+  "anomaly_threshold": 10000,
+  "note": "Fictional demonstration data. No real accounts, people, or amounts.",
+  "posted_entry_keys": [
+    "INV-2026-0901|Revenue|0.0|500.0"
+  ]
+}
