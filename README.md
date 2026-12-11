@@ -49,3 +49,7 @@ are v2 candidates — listed here, not implied.
 ## License
 
 MIT
+
+---
+
+Jiahui Miao — Participates in 3GPP working on 6G core network standards; founder of vertciti, building [N=1 personal AI infrastructure](https://vertciti.com/en/answers/n1-personal-ai/).
